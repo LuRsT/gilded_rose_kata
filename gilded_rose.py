@@ -42,19 +42,24 @@ class GildedRose:
             return
         self._decrease_quality(item)
 
+    def _update_expired_quality(self, item):
+        if not self._is_expired(item):
+            return
+        if item.name == AGED_BRIE:
+            self._increase_quality(item)
+            return
+        if item.name == BACKSTAGE_PASSES:
+            item.quality = item.quality - item.quality
+            return
+        if item.name == SULFURAS:
+            return
+        self._decrease_quality(item)
+
     def update_quality(self):
         for item in self.items:
             self._update_item_quality(item)
             self._update_sell_in(item)
-            if self._is_expired(item):
-                if item.name != AGED_BRIE:
-                    if item.name != BACKSTAGE_PASSES:
-                        if item.name != SULFURAS:
-                            self._decrease_quality(item)
-                    else:
-                        item.quality = item.quality - item.quality
-                else:
-                    self._increase_quality(item)
+            self._update_expired_quality(item)
 
 
 class Item:
