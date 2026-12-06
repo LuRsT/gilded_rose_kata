@@ -56,3 +56,19 @@ requirements-based tests. Every other test should pass.
 
 ## Changelog
 
+### v1.0.0
+
+Refactoring of `GildedRose.update_quality()`. Behaviour is unchanged; the equivalence tests in
+`tests/test_equivalence.py` compare the new code with the original in `tests/legacy_gilded_rose.py`.
+
+- **Constants** (`refactor/constants`): item names, the quality limits (0 and 50) and the backstage
+  thresholds (11 and 6) are now named constants instead of magic values.
+- **Extract Method, quality** (`refactor/extract-quality`): `_increase_quality()` and
+  `_decrease_quality()` replace duplicated quality blocks.
+- **Extract Method, sell-in** (`refactor/extract-sell-in`): `_update_sell_in()` and `_is_expired()`
+  split the sell-in rules out of `update_quality()`.
+- **Guard clauses** (`refactor/guard-clauses`): nested conditionals are flattened, and the per-item
+  steps are extracted into `_update_item()`.
+- **Polymorphism** (`refactor/polymorphism`): name checks are replaced by `ItemUpdater` subclasses
+  (`AgedBrieUpdater`, `BackstagePassUpdater`, `SulfurasUpdater`) chosen by `ItemUpdaterFactory`.
+  The design is shown in `docs/design-model.png`.

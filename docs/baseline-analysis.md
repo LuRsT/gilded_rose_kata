@@ -15,7 +15,7 @@ Line numbers refer to `tests/legacy_gilded_rose.py`.
 
 | # | Smell | Where (legacy lines) | Planned technique | Planned branch |
 |---|-------|----------------------|-------------------|----------------|
-| 1 | Magic numbers and strings | `50` (quality cap, lines 13, 17, 20, 33), `11` and `6` (backstage thresholds, lines 16, 19), `1` and `0`. Item names as string literals on lines 8, 15, 22, 25, 26, 28. | Replace Magic Number with Constant (`MAX_QUALITY`, `MIN_QUALITY`, `BACKSTAGE_TEN_DAYS`, `BACKSTAGE_FIVE_DAYS`, item-name constants) | `refactor/constants` |
+| 1 | Magic numbers and strings | `50` (quality cap, lines 13, 17, 20, 33), `11` and `6` (backstage thresholds, lines 16, 19), `1` and `0`. Item names as string literals on lines 8, 15, 22, 25, 26, 28. | Replace Magic Number with Constant (`MAX_QUALITY`, `MIN_QUALITY`, `BACKSTAGE_DOUBLE_BELOW`, `BACKSTAGE_TRIPLE_BELOW`, item-name constants) | `refactor/constants` |
 | 2 | Long Method | `update_quality()` is about 30 lines and handles all item types, the sell-in update, and the expiry rules in one body. | Extract Method (`update_sell_in()`, then one method per concern) | `refactor/extract-sell-in` |
 | 3 | Nested conditionals | Lines 24 to 31: four levels of `if`, one of them with an `else` nested inside an `else`. Lines 15 to 21: backstage increments nested in the quality check. | Decompose Conditional (guard clauses and named predicates such as `is_expired()`) | `refactor/guard-clauses` |
 | 4 | Switch on item name | Item name is compared 9 times (`!=` or `==` checks on lines 8, 10, 15, 22, 25, 26, 28). Behaviour depends on the name, not on a type. | Replace Conditional with Polymorphism (`ItemUpdater` subclasses plus `ItemUpdaterFactory`) | `refactor/polymorphism` |
