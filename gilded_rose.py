@@ -55,11 +55,14 @@ class GildedRose:
             return
         self._decrease_quality(item)
 
+    def _update_item(self, item):
+        self._update_item_quality(item)
+        self._update_sell_in(item)
+        self._update_expired_quality(item)
+
     def update_quality(self):
         for item in self.items:
-            self._update_item_quality(item)
-            self._update_sell_in(item)
-            self._update_expired_quality(item)
+            self._update_item(item)
 
 
 class Item:
