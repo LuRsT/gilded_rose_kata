@@ -1,32 +1,58 @@
-# Gilded Rose kata for Python 3
+# Gilded Rose Refactoring (SCD Group 1)
 
-This is a copy of https://github.com/emilybache/GildedRose-Refactoring-Kata
-except that it's just the Python one, and I changed it to be used with Python 3.
+This project is a refactoring exercise based on the **Gilded Rose kata** (Python 3 version).
+The `GildedRose.update_quality()` method in `gilded_rose.py` contains tangled, hard-to-extend
+logic for updating the quality and sell-in values of inventory items. The goal is to refactor it
+into cleaner code **without changing its observable behaviour**.
 
-I've added some instructions for using this repo and pasted some of the README
-from that original repo.
+Safety net for the refactoring:
 
-## Pre-requisites:
+- `test_gilded_rose.py` - pytest unit tests.
+- `golden.txt` / `produce_golden.py` - a characterization ("golden master") test that compares
+  the current output against a recorded baseline.
 
-- Install `uv` if you don't have it.
+Original kata: https://github.com/emilybache/GildedRose-Refactoring-Kata (Python version based on
+https://github.com/lurst/gilded_rose_python). Requirements are in `GildedRoseRequirements.txt`.
 
-## How to run:
+## Members
 
-- `make` to run unit tests
-- `make gold` to run golden test
+| Name              | Roll number    |
+|-------------------|----------------|
+| Muhammad Hamza    | SWEN241101007  |
+| Muhammad Saqib    | SWEN241101022  |
+| Jawad Khan        | SWEN241101017  |
+| Taha Irfan        | SWEN241101001  |
+| Zohaib Safiq      | SWEN241101041  |
 
-Alternatively, read the Makefile and run the commands inside.
+## Pre-requisites
 
-## How to kata this kata:
+- Python 3.13 or newer.
+- `pytest` (`pip install pytest`), or [`uv`](https://docs.astral.sh/uv/) if you want the
+  project tooling from `pyproject.toml` / `uv.lock`.
 
-This Kata was originally created by Terry Hughes (http://twitter.com/#!/TerryHughes). It is already on GitHub [here](https://github.com/NotMyself/GildedRose). See also [Bobby Johnson's description of the kata](http://iamnotmyself.com/2011/02/13/refactor-this-the-gilded-rose-kata/).
+## How to run
 
-## How to use this Kata
+**Option A - with pip and pytest (any OS):**
 
-The simplest way is to just clone the code and start hacking away improving the design. You'll want to look at the ["Gilded Rose Requirements"](https://github.com/lurst/gilded_rose_python/blob/master/GildedRoseRequirements.txt) which explains what the code is for. I strongly advise you that you'll also need some tests if you want to make sure you don't break the code while you refactor.
+```bash
+pip install pytest
+pytest
+```
 
-You could write some unit tests yourself, using the requirements to identify suitable test cases. I've provided a failing unit test in a popular test framework as a starting point for most languages.
+**Option B - with uv (and `make` where available):**
 
-Alternatively, use the "Text-Based" tests provided in this repository. (Read more about that in the next section)
+```bash
+uv run pytest      # or: make   (make runs the same command)
+make gold          # golden test: runs test_golden.sh (needs bash, uv, and diff)
+```
 
-Whichever testing approach you choose, the idea of the exercise is to do some deliberate practice, and improve your skills at designing test cases and refactoring. The idea is not to re-write the code from scratch, but rather to practice designing tests, taking small steps, running the tests often, and incrementally improving the design.
+Without `make`, run the commands from the `Makefile` directly. Note that `test_golden.sh` is a
+bash script, so on Windows run it from Git Bash, or run the comparison by hand:
+`uv run python produce_golden.py` and compare its output with `golden.txt`.
+
+**Note:** `test_foo` in `test_gilded_rose.py` is the kata's placeholder test. It asserts that the
+item's name becomes `'fixme'`, so it fails on purpose until the test is replaced with real
+requirements-based tests. Every other test should pass.
+
+## Changelog
+
