@@ -69,16 +69,17 @@ class SulfurasUpdater(ItemUpdater):
         pass
 
 
+UPDATERS_BY_NAME = {
+    AGED_BRIE: AgedBrieUpdater,
+    BACKSTAGE_PASSES: BackstagePassUpdater,
+    SULFURAS: SulfurasUpdater,
+}
+
+
 class ItemUpdaterFactory:
     @staticmethod
     def for_item(item):
-        if item.name == AGED_BRIE:
-            return AgedBrieUpdater()
-        if item.name == BACKSTAGE_PASSES:
-            return BackstagePassUpdater()
-        if item.name == SULFURAS:
-            return SulfurasUpdater()
-        return ItemUpdater()
+        return UPDATERS_BY_NAME.get(item.name, ItemUpdater)()
 
 
 class GildedRose:
