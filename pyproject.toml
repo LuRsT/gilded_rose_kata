@@ -7,3 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "pytest>=9.0.2",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["test_gilded_rose.py", "tests"]
