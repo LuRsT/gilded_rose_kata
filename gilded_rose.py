@@ -20,6 +20,13 @@ class GildedRose:
         if item.quality > MIN_QUALITY:
             item.quality = item.quality - 1
 
+    def _update_sell_in(self, item):
+        if item.name != SULFURAS:
+            item.sell_in = item.sell_in - 1
+
+    def _is_expired(self, item):
+        return item.sell_in < 0
+
     def update_quality(self):
         for item in self.items:
             if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
@@ -32,9 +39,8 @@ class GildedRose:
                         self._increase_quality(item)
                     if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
                         self._increase_quality(item)
-            if item.name != SULFURAS:
-                item.sell_in = item.sell_in - 1
-            if item.sell_in < 0:
+            self._update_sell_in(item)
+            if self._is_expired(item):
                 if item.name != AGED_BRIE:
                     if item.name != BACKSTAGE_PASSES:
                         if item.name != SULFURAS:
