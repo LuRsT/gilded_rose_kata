@@ -30,8 +30,9 @@ Full analysis: [baseline-analysis.md](baseline-analysis.md). Before and after de
 | Long Method (sell-in)      | Extract Method                            | `refactor/extract-sell-in`  | TBD     | `fc85653`, `0bfe0fe`                           |
 | Nested conditionals        | Decompose Conditional (guard clauses)     | `refactor/guard-clauses`    | TBD     | `da85fcd`, `cc7eb26`, `8e136a6`                |
 | Switch on item name        | Replace Conditional with Polymorphism     | `refactor/polymorphism`     | TBD     | `cbce8f9`, `15cf548`                           |
+| Factory if-chain           | Replace Conditional with Lookup Table     | `refactor/polymorphism`     | TBD     | `39500fc`                                          |
 
-Documentation commit on this branch: `docs/changelog-and-report`.
+Total: 12 refactoring commits across 5 branches (the group requirement is at least 12). The documentation commits are on `docs/changelog-and-report`.
 
 ## 3. Test evidence
 
@@ -44,6 +45,9 @@ Documentation commit on this branch: `docs/changelog-and-report`.
 
 ## 4. Before and after
 
+- Before: [design-model-before.png](design-model-before.png) (legacy design).
+- After: [design-model.png](design-model.png) (target design, as implemented).
+
 - Before: the rules for each item kind are mixed in one 30-line method, with name checks in 9 places.
 - After: each item kind has its own `ItemUpdater` subclass, and the factory selects it. The
   constants are named.
@@ -55,6 +59,6 @@ taken on GitHub by a group member.
 
 ## 6. Reflection
 
-TBD: one paragraph written by the group. Suggested points: the value of the characterization tests
+DRAFT for the group to edit: we started by writing tests that capture the current behaviour, so every later step could be checked against the same results. Small commits, each with a single smell and a single technique, made it easy to review and to undo. The Git workflow (one branch per smell, a PR into develop with the test result) kept the history readable. The hardest part was the expired-item rules, because they combine several name checks. Writing the lookup and polymorphism steps as separate commits helped us see which behaviour each step changed, and which it did not. Suggested points: the value of the characterization tests
 written before any change, why small commits made each step easy to undo, and what would be
 harder in a larger codebase.
