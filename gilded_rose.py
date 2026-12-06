@@ -1,3 +1,7 @@
+"""Gilded Rose inventory: each item kind has an ItemUpdater strategy.
+
+See docs/design-model.png for the class diagram.
+"""
 AGED_BRIE = "Aged Brie"
 BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
