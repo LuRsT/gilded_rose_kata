@@ -12,35 +12,37 @@ class GildedRose:
     def __init__(self, items):
         self.items = items
 
+    def _increase_quality(self, item):
+        if item.quality < MAX_QUALITY:
+            item.quality = item.quality + 1
+
+    def _decrease_quality(self, item):
+        if item.quality > MIN_QUALITY:
+            item.quality = item.quality - 1
+
     def update_quality(self):
         for item in self.items:
             if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                if item.quality > MIN_QUALITY:
-                    if item.name != SULFURAS:
-                        item.quality = item.quality - 1
+                if item.name != SULFURAS:
+                    self._decrease_quality(item)
             else:
-                if item.quality < MAX_QUALITY:
-                    item.quality = item.quality + 1
-                    if item.name == BACKSTAGE_PASSES:
-                        if item.sell_in < BACKSTAGE_DOUBLE_BELOW:
-                            if item.quality < MAX_QUALITY:
-                                item.quality = item.quality + 1
-                        if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
-                            if item.quality < MAX_QUALITY:
-                                item.quality = item.quality + 1
+                self._increase_quality(item)
+                if item.name == BACKSTAGE_PASSES:
+                    if item.sell_in < BACKSTAGE_DOUBLE_BELOW:
+                        self._increase_quality(item)
+                    if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
+                        self._increase_quality(item)
             if item.name != SULFURAS:
                 item.sell_in = item.sell_in - 1
             if item.sell_in < 0:
                 if item.name != AGED_BRIE:
                     if item.name != BACKSTAGE_PASSES:
-                        if item.quality > MIN_QUALITY:
-                            if item.name != SULFURAS:
-                                item.quality = item.quality - 1
+                        if item.name != SULFURAS:
+                            self._decrease_quality(item)
                     else:
                         item.quality = item.quality - item.quality
                 else:
-                    if item.quality < MAX_QUALITY:
-                        item.quality = item.quality + 1
+                    self._increase_quality(item)
 
 
 class Item:
