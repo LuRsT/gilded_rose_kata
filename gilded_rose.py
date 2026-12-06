@@ -27,28 +27,42 @@ class GildedRose:
     def _is_expired(self, item):
         return item.sell_in < 0
 
+    def _update_item_quality(self, item):
+        if item.name == SULFURAS:
+            return
+        if item.name == AGED_BRIE:
+            self._increase_quality(item)
+            return
+        if item.name == BACKSTAGE_PASSES:
+            self._increase_quality(item)
+            if item.sell_in < BACKSTAGE_DOUBLE_BELOW:
+                self._increase_quality(item)
+            if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
+                self._increase_quality(item)
+            return
+        self._decrease_quality(item)
+
+    def _update_expired_quality(self, item):
+        if not self._is_expired(item):
+            return
+        if item.name == AGED_BRIE:
+            self._increase_quality(item)
+            return
+        if item.name == BACKSTAGE_PASSES:
+            item.quality = item.quality - item.quality
+            return
+        if item.name == SULFURAS:
+            return
+        self._decrease_quality(item)
+
+    def _update_item(self, item):
+        self._update_item_quality(item)
+        self._update_sell_in(item)
+        self._update_expired_quality(item)
+
     def update_quality(self):
         for item in self.items:
-            if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                if item.name != SULFURAS:
-                    self._decrease_quality(item)
-            else:
-                self._increase_quality(item)
-                if item.name == BACKSTAGE_PASSES:
-                    if item.sell_in < BACKSTAGE_DOUBLE_BELOW:
-                        self._increase_quality(item)
-                    if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
-                        self._increase_quality(item)
-            self._update_sell_in(item)
-            if self._is_expired(item):
-                if item.name != AGED_BRIE:
-                    if item.name != BACKSTAGE_PASSES:
-                        if item.name != SULFURAS:
-                            self._decrease_quality(item)
-                    else:
-                        item.quality = item.quality - item.quality
-                else:
-                    self._increase_quality(item)
+            self._update_item(item)
 
 
 class Item:
